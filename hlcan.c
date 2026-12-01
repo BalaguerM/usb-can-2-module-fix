@@ -586,13 +586,12 @@ static void slc_sync(void)
 
 
 static int hlcan_do_set_mode(struct net_device *dev, enum can_mode mode){
-	int ret;
 	struct slcan *sl = netdev_priv(dev);
 
 	switch (mode) {
 	case CAN_MODE_START:
 		sl->can.state = CAN_STATE_ERROR_ACTIVE;
-		return ret;
+		return 0;
 	default:
 		return -EOPNOTSUPP;
 	}
